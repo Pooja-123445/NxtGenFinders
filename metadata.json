@@ -1,0 +1,7 @@
+{
+  "name": "GramPulse",
+  "description": "A smart village-level AI assistant for Indian farmers, providing tailored advice on weather, crop selection, irrigation, and government schemes.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
