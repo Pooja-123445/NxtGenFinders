@@ -36,8 +36,10 @@ GramPulse is a farmer-focused assistant interface with a dashboard and conversat
 - React 19 and TypeScript, built with Vite
 - `index.tsx` mounts the app; `App.tsx` selects the dashboard and feature views
 - `components/Assistant.tsx` renders the chat interface
-- `services/gemini.ts` calls Gemini; `constants.tsx` defines feature cards
+- `services/gemini.ts` calls the local API; `server.mjs` calls Gemini server-side; `constants.tsx` defines feature cards
 
-### Configuration note
+### API-key safety
 
-The setup instructions above name `GEMINI_API_KEY`, while the current `services/gemini.ts` implementation reads `process.env.API_KEY`. Align the environment variable before running the app. For a public deployment, do not expose a private model API key in browser code; route requests through a server-side component instead.
+Set `GEMINI_API_KEY` in the ignored `.env.local` file as described above. The development/production server reads it on the server and the browser calls `/api/chat`; Vite no longer embeds the key in the generated client bundle. Keep the key private, and add authentication and request limits before exposing the service publicly.
+
+The app also exposes `GET /api/health`. Without a configured key, the UI still loads and the assistant endpoint returns a clear configuration error.
